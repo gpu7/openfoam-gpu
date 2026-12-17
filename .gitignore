@@ -24,6 +24,9 @@ polyMesh/
 log.*
 *.foam
 
+# EC2 instance id written by scripts/aws/launch-gpu.sh
+.aws/
+
 # Secrets and OS
 .env
 .env.*
