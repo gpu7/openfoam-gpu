@@ -1,0 +1,32 @@
+# Official OpenFOAM clone and checkouts. Large, GPLv3, not this repo.
+upstream/
+worktrees/
+
+# OpenFOAM build trees (wmake)
+platforms/
+lnInclude/
+*.dep
+linux64*/
+linuxARM64*/
+linuxAArch64*/
+darwin*/
+
+# Case output. Keep cases/cavity/0/ (the initial fields).
+processor*/
+processors*/
+postProcessing/
+VTK/
+dynamicCode/
+constant/polyMesh/
+[1-9]*/
+[0-9]*.[0-9]*/
+log.*
+*.foam
+
+# Secrets and OS
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store

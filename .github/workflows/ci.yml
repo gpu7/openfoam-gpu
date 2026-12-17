@@ -1,0 +1,30 @@
+# Script syntax and the v2612 image pin. CI does not pull OpenFOAM.
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  shell:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install shellcheck
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends shellcheck
+
+      - name: shellcheck
+        run: shellcheck scripts/*.sh
+
+      - name: bash -n
+        run: bash -n scripts/*.sh
+
+      - name: Dockerfile pins OpenFOAM v2612
+        run: grep -q 'opencfd/openfoam-dev:2612' Dockerfile
