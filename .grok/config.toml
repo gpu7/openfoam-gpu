@@ -1,0 +1,61 @@
+# Project config for openfoam-gpu (requires folder trust: grok --trust once).
+# Project files only load [mcp_servers], [plugins], [permission], and [mcp].
+# [ui] and [sandbox] in this file are ignored. Select the sandbox with:
+#   grok --sandbox openfoam-gpu
+# or set sandbox.profile in ~/.grok/config.toml. See .grok/sandbox.toml.
+#
+# No [mcp_servers] block: this repo has no MCP server. vCFD is the voice
+# controller and lives in a separate repository.
+# No [plugins] block and no .grok/hooks/. Hooks fail open, so they are not
+# the security boundary. Deny rules and the sandbox profile are.
+
+# Allow rules are not a closed allowlist. Unlisted commands fall through to
+# the session permission mode. Deny always wins over allow and over always-approve.
+[permission]
+allow = [
+    "Bash(git status*)",
+    "Bash(git diff*)",
+    "Bash(git log*)",
+    "Bash(git show*)",
+    "Bash(git branch*)",
+    "Bash(bash -n *)",
+    "Bash(shellcheck *)",
+]
+
+# Shell ask rules still prompt when the user config is always-approve.
+ask = [
+    "Bash(git reset --hard*)",
+    "Bash(git clean *)",
+]
+
+deny = [
+    # Secrets. **/.env does not match .env.example (different filename).
+    "Read(**/.env)",
+    "Edit(**/.env)",
+    "Read(**/.env.local)",
+    "Edit(**/.env.local)",
+    "Read(**/*.pem)",
+    "Edit(**/*.pem)",
+    "Read(**/*.key)",
+    "Edit(**/*.key)",
+    "Read(**/id_rsa)",
+    "Edit(**/id_rsa)",
+    "Read(**/id_ed25519)",
+    "Edit(**/id_ed25519)",
+    "Read(**/*.token)",
+    "Edit(**/*.token)",
+    "Read(**/credentials)",
+    "Edit(**/credentials)",
+    "Read(**/credentials.json)",
+    "Edit(**/credentials.json)",
+
+    # History and host destruction. Feature-branch pushes stay allowed.
+    "Bash(rm -rf *)",
+    "Bash(git push --force*)",
+    "Bash(git push -f *)",
+    "Bash(git push *--force*)",
+    "Bash(git push origin master)",
+    "Bash(git push origin master *)",
+    "Bash(git push origin main)",
+    "Bash(git push origin main *)",
+]

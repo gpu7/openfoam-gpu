@@ -1,0 +1,19 @@
+openfoam-gpu
+Copyright (c) 2026 Richard Casey / gpu7
+
+This software is licensed under the MIT License (see LICENSE).
+
+Third-party runtime: OpenFOAM
+-----------------------------
+This repository does not include, modify, or vendor OpenFOAM source code.
+Scripts clone the official OpenFOAM Git repository into a gitignored
+directory, and the Docker image runs the official OpenFOAM container.
+
+OpenFOAM is copyright its respective authors and is licensed under the
+GNU General Public License version 3 (GPLv3). See:
+  https://www.openfoam.com/licensing
+  https://gitlab.com/openfoam/core/openfoam
+
+Users obtain OpenFOAM separately under its own license terms. The cavity
+case shipped here is an original configuration for use with OpenFOAM. It
+is not OpenFOAM source code.
