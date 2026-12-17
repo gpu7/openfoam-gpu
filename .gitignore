@@ -17,7 +17,8 @@ processors*/
 postProcessing/
 VTK/
 dynamicCode/
-constant/polyMesh/
+# Mesh output. Unanchored so cases/<name>/constant/polyMesh is ignored.
+polyMesh/
 [1-9]*/
 [0-9]*.[0-9]*/
 log.*
