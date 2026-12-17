@@ -26,6 +26,10 @@ allow = [
 ask = [
     "Bash(git reset --hard*)",
     "Bash(git clean *)",
+    "Bash(./scripts/aws/launch-gpu.sh*)",
+    "Bash(scripts/aws/launch-gpu.sh*)",
+    "Bash(./scripts/aws/stop-gpu.sh*)",
+    "Bash(scripts/aws/stop-gpu.sh*)",
 ]
 
 deny = [

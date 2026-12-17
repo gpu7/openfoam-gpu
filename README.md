@@ -41,6 +41,16 @@ The script builds `openfoam-gpu:local` from the Dockerfile and runs `blockMesh` 
 
 Details, including what to do while the v2612 tag and image are still unpublished, are in [docs/local-mac.md](docs/local-mac.md).
 
+## GPU build on AWS
+
+`scripts/aws/` builds OpenFOAM v2612 from source on one NVIDIA GPU in AWS. The default instance is `g4dn.xlarge` in `us-east-1` (one T4, $0.526/hour on 2026-12-17). The Mac Docker path above stays the local CPU path.
+
+The scripts do not launch an instance unless you pass `--yes`. Step-by-step instructions, the price comparison, and how to stop the instance are in [docs/aws-gpu-setup.md](docs/aws-gpu-setup.md).
+
+```bash
+./scripts/aws/launch-gpu.sh --dry-run --key-name YOUR_KEY
+```
+
 ## Upstream publication status
 
 Checked 2026-12-17.
@@ -70,6 +80,8 @@ OPENFOAM_IMAGE=opencfd/openfoam-dev:2512 ./scripts/smoke-test.sh
 | `scripts/smoke-test.sh` | Build the image and run `cases/cavity` |
 | `cases/cavity/` | Small original lid-driven cavity (`icoFoam`) |
 | `docs/local-mac.md` | Mac M1 Docker and worktree steps |
+| `scripts/aws/` | Launch, CUDA setup, GPU build, smoke test, and stop for one EC2 GPU |
+| `docs/aws-gpu-setup.md` | AWS GPU steps, price, and how to stop |
 | `upstream/` | Gitignored bare clone |
 | `worktrees/` | Gitignored OpenFOAM checkout |
 | `.grok/config.toml` | Grok Build permissions for this repo |

@@ -21,10 +21,18 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends shellcheck
 
       - name: shellcheck
-        run: shellcheck scripts/*.sh
+        run: shellcheck scripts/*.sh scripts/aws/*.sh
 
       - name: bash -n
-        run: bash -n scripts/*.sh
+        run: |
+          status=0
+          for script in scripts/*.sh scripts/aws/*.sh; do
+            bash -n "${script}" || status=1
+          done
+          exit "${status}"
 
       - name: Dockerfile pins OpenFOAM v2612
         run: grep -q 'opencfd/openfoam-dev:2612' Dockerfile
+
+      - name: Launch script pins g4dn.xlarge
+        run: grep -q 'g4dn.xlarge' scripts/aws/launch-gpu.sh
